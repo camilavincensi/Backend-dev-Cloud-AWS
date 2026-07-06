@@ -1,0 +1,40 @@
+spring:
+  config:
+    import: "classpath:security.yaml"
+  application:
+    name: authserver
+  datasource:
+    url: jdbc:h2:mem:db
+    username: sa
+    password: sa
+  jpa:
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+  web:
+    error:
+      whitelabel:
+        enabled: false
+      include-message: always
+      include-binding-errors: always
+      include-stacktrace: always
+      include-exception: true
+
+server:
+  servlet:
+    context-path: /api
+
+springdoc:
+  swagger-ui:
+    use-root-path: true
+
+logging:
+  file:
+    path: ./logs
+
+app:
+  avatar:
+    bucket: ${AWS_S3_BUCKET:}
+    region: ${AWS_REGION:us-east-1}
+    public-base-url: ${AWS_S3_PUBLIC_BASE_URL:}
